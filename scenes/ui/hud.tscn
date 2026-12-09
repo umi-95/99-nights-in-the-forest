@@ -1,0 +1,361 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_0mwgc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqnrr"]
+bg_color = Color(0.1, 0.12, 0.14, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.28, 0.32, 0.7)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bo48s"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qguk"]
+bg_color = Color(0.28, 0.88, 0.25, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_136eg"]
+bg_color = Color(0.12, 0.15, 0.2, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.45, 0.65, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oj5la"]
+bg_color = Color(0.1, 0.11, 0.13, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.28, 0.32, 0.6)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gss2c"]
+bg_color = Color(0.96, 0.44, 0.13, 1)
+corner_radius_top_left = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h022r"]
+bg_color = Color(0.08, 0.09, 0.11, 0.9)
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4jqwt"]
+bg_color = Color(0.96, 0.44, 0.13, 1)
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kicr4"]
+bg_color = Color(0.08, 0.1, 0.14, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.6, 0.8, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mj13f"]
+bg_color = Color(0.95, 0.65, 0.15, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0h1do"]
+bg_color = Color(0.14, 0.16, 0.18, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.35, 0.38, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4d46k"]
+bg_color = Color(0.14, 0.16, 0.18, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.35, 0.38, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_erw67"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.95, 0.95, 0.97, 0.92)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="HUD" type="CanvasLayer" unique_id=859495885]
+script = ExtResource("1_0mwgc")
+
+[node name="Root" type="Control" parent="." unique_id=1856273373]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="DayTitle" type="Label" parent="Root" unique_id=593958854]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 16.0
+offset_right = 150.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+text = "Day 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HealthContainer" type="PanelContainer" parent="Root" unique_id=619839457]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -148.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hqnrr")
+
+[node name="HealthBar" type="ProgressBar" parent="Root/HealthContainer" unique_id=832853194]
+custom_minimum_size = Vector2(120, 10)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bo48s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8qguk")
+value = 100.0
+show_percentage = false
+
+[node name="ReturnToLobbyBtn" type="Button" parent="Root" unique_id=752305412]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 145.0
+offset_bottom = 44.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_136eg")
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "⮌ В ЛОББИ [L]"
+
+[node name="HungerContainer" type="PanelContainer" parent="Root" unique_id=1178620280]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = -10.0
+offset_right = 180.0
+offset_bottom = 10.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oj5la")
+
+[node name="HBox" type="HBoxContainer" parent="Root/HungerContainer" unique_id=13301683]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="IconBox" type="PanelContainer" parent="Root/HungerContainer/HBox" unique_id=1507344066]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gss2c")
+
+[node name="ForkIcon" type="Label" parent="Root/HungerContainer/HBox/IconBox" unique_id=1632081221]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "🍴"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HungerBar" type="ProgressBar" parent="Root/HungerContainer/HBox" unique_id=227047017]
+custom_minimum_size = Vector2(140, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_h022r")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4jqwt")
+value = 100.0
+show_percentage = false
+
+[node name="Center" type="CenterContainer" parent="Root" unique_id=1973663268]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Crosshair" type="ColorRect" parent="Root/Center" unique_id=234433265]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.6)
+
+[node name="InteractionPrompt" type="Label" parent="Root" unique_id=670931574]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = 45.0
+offset_right = 260.0
+offset_bottom = 85.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+
+[node name="WarningBanner" type="Label" parent="Root" unique_id=1997477023]
+visible = false
+modulate = Color(1, 0.35, 0.35, 1)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = 8.0
+offset_right = 250.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+
+[node name="TreeChopPanel" type="PanelContainer" parent="Root" unique_id=524518971]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = 85.0
+offset_right = 120.0
+offset_bottom = 125.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kicr4")
+
+[node name="@VBoxContainer@2" type="VBoxContainer" parent="Root/TreeChopPanel" unique_id=1802691110]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TreeChopLabel" type="Label" parent="Root/TreeChopPanel/@VBoxContainer@2" unique_id=1329955680]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Рубка дерева: 0 / 14 ударов"
+horizontal_alignment = 1
+
+[node name="TreeChopBar" type="ProgressBar" parent="Root/TreeChopPanel/@VBoxContainer@2" unique_id=832876521]
+custom_minimum_size = Vector2(220, 8)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_mj13f")
+max_value = 14.0
+show_percentage = false
+
+[node name="HotbarContainer" type="HBoxContainer" parent="Root" unique_id=632858123]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -95.0
+offset_top = -88.0
+offset_right = 95.0
+offset_bottom = -22.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Slot1_Bag" type="PanelContainer" parent="Root/HotbarContainer" unique_id=384147615]
+custom_minimum_size = Vector2(86, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0h1do")
+
+[node name="Title" type="Label" parent="Root/HotbarContainer/Slot1_Bag" unique_id=454917101]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+text = "old sack"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Slot2_Axe" type="PanelContainer" parent="Root/HotbarContainer" unique_id=195845718]
+custom_minimum_size = Vector2(86, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4d46k")
+
+[node name="Title" type="Label" parent="Root/HotbarContainer/Slot2_Axe" unique_id=1618669336]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+text = "old axe"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="DropContainer" type="HBoxContainer" parent="Root" unique_id=1202134428]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -175.0
+offset_top = -65.0
+offset_right = -20.0
+offset_bottom = -25.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="DropLabel" type="Label" parent="Root/DropContainer" unique_id=1680877258]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 0.9)
+text = "Drop"
+vertical_alignment = 1
+
+[node name="DropBtn" type="Button" parent="Root/DropContainer" unique_id=299251833]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_erw67")
+theme_override_colors/font_color = Color(0.12, 0.12, 0.14, 1)
+theme_override_font_sizes/font_size = 11
+text = "⌫ Backspace"

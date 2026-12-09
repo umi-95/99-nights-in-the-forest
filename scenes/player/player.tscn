@@ -1,0 +1,203 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_5gtgg"]
+[ext_resource type="PackedScene" path="res://scenes/player/bacon_character.tscn" id="2_h17s1"]
+[ext_resource type="Script" path="res://scripts/item_visual_axe.gd" id="3_je7p5"]
+[ext_resource type="Texture2D" path="res://textures/clean_log_bark.png" id="4_fm80t"]
+[ext_resource type="Texture2D" path="res://textures/clean_burlap.png" id="5_gx1jg"]
+[ext_resource type="Texture2D" path="res://textures/forged_iron.png" id="6_ugbui"]
+[ext_resource type="Script" path="res://scripts/item_visual_bag.gd" id="7_fcs02"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="8_myrg7"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="9_kvlxm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uf5tr"]
+radius = 0.45
+height = 1.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgqa7"]
+albedo_color = Color(0.38, 0.24, 0.15, 1)
+albedo_texture = ExtResource("4_fm80t")
+roughness = 0.85
+uv1_scale = Vector3(2, 5, 2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8ydkj"]
+top_radius = 0.024
+bottom_radius = 0.028
+height = 0.72
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3j4b4"]
+albedo_color = Color(0.22, 0.15, 0.1, 1)
+albedo_texture = ExtResource("5_gx1jg")
+roughness = 0.9
+uv1_scale = Vector3(3, 6, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yj68g"]
+top_radius = 0.028
+bottom_radius = 0.03
+height = 0.26
+
+[sub_resource type="BoxMesh" id="BoxMesh_ioxgp"]
+size = Vector3(0.048, 0.07, 0.055)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cnsyf"]
+albedo_color = Color(0.85, 0.88, 0.92, 1)
+albedo_texture = ExtResource("6_ugbui")
+metallic = 0.88
+roughness = 0.38
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_007i1"]
+size = Vector3(0.056, 0.09, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6cv16"]
+size = Vector3(0.048, 0.075, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j4nxn"]
+size = Vector3(0.042, 0.16, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_28m0y"]
+albedo_color = Color(0.94, 0.96, 1, 1)
+metallic = 0.98
+roughness = 0.12
+
+[sub_resource type="BoxMesh" id="BoxMesh_uniwh"]
+size = Vector3(0.014, 0.2, 0.065)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iqsei"]
+albedo_color = Color(0.96, 0.92, 0.86, 1)
+albedo_texture = ExtResource("5_gx1jg")
+roughness = 0.92
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+
+[sub_resource type="SphereMesh" id="SphereMesh_tffgl"]
+radius = 0.24
+height = 0.44
+radial_segments = 16
+rings = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pk8ii"]
+top_radius = 0.12
+bottom_radius = 0.16
+height = 0.08
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5mf0n"]
+top_radius = 0.17
+bottom_radius = 0.11
+height = 0.09
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hvnv"]
+albedo_color = Color(0.4, 0.26, 0.16, 1)
+albedo_texture = ExtResource("4_fm80t")
+roughness = 0.85
+uv1_scale = Vector3(1, 4, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_bbmj2"]
+inner_radius = 0.12
+outer_radius = 0.16
+rings = 12
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_kxw46"]
+size = Vector3(0.03, 0.14, 0.03)
+
+[node name="Player" type="CharacterBody3D" unique_id=254044845]
+script = ExtResource("1_5gtgg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1635949093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+shape = SubResource("CapsuleShape3D_uf5tr")
+
+[node name="BaconCharacter" type="Node3D" parent="." unique_id=1783866348 instance=ExtResource("2_h17s1")]
+
+[node name="CamPivot" type="Node3D" parent="." unique_id=1537546567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CamPivot" unique_id=544129803]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 0)
+spring_length = 4.5
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="CamPivot/SpringArm3D" unique_id=1455935842]
+current = true
+
+[node name="FP_ViewModel" type="Node3D" parent="CamPivot/SpringArm3D/Camera3D" unique_id=970237300]
+visible = false
+
+[node name="FP_Axe" type="Node3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel" unique_id=1711162640]
+transform = Transform3D(0.28919065, -0.09961598, 0.7930608, -0.34698522, 0.7441122, 0.2199962, -0.7200486, -0.39858967, 0.21250004, 0.28, -0.22, -0.45)
+script = ExtResource("3_je7p5")
+
+[node name="Handle" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Axe" unique_id=1768370616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+material_override = SubResource("StandardMaterial3D_lgqa7")
+mesh = SubResource("CylinderMesh_8ydkj")
+
+[node name="GripWrap" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Axe/Handle" unique_id=1185445281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+material_override = SubResource("StandardMaterial3D_3j4b4")
+mesh = SubResource("CylinderMesh_yj68g")
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Axe/Handle" unique_id=2044403820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0.01)
+material_override = SubResource("StandardMaterial3D_lgqa7")
+mesh = SubResource("BoxMesh_ioxgp")
+
+[node name="AxeHead" type="Node3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Axe" unique_id=55114210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Axe/AxeHead" unique_id=61172545]
+material_override = SubResource("StandardMaterial3D_cnsyf")
+mesh = SubResource("BoxMesh_007i1")
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Axe/AxeHead" unique_id=541288934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.065)
+material_override = SubResource("StandardMaterial3D_cnsyf")
+mesh = SubResource("BoxMesh_6cv16")
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Axe/AxeHead" unique_id=1353779644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0.11)
+material_override = SubResource("StandardMaterial3D_cnsyf")
+mesh = SubResource("BoxMesh_j4nxn")
+
+[node name="@MeshInstance3D@6" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Axe/AxeHead" unique_id=1477190588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.025, 0.205)
+material_override = SubResource("StandardMaterial3D_28m0y")
+mesh = SubResource("BoxMesh_uniwh")
+
+[node name="FP_Bag" type="Node3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel" unique_id=956438625]
+transform = Transform3D(0.69103533, -0.22005902, -0.19116524, 0.19116524, 0.7134384, -0.13023613, 0.22005902, 0.07127149, 0.7134384, 0.25, -0.25, -0.42)
+visible = false
+script = ExtResource("7_fcs02")
+
+[node name="Pouch" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Bag" unique_id=1483144994]
+transform = Transform3D(1.15, 0, 0, 0, 1, 0, 0, 0, 0.95, 0, -0.16, 0)
+material_override = SubResource("StandardMaterial3D_iqsei")
+mesh = SubResource("SphereMesh_tffgl")
+
+[node name="Neck" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Bag" unique_id=48754901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+material_override = SubResource("StandardMaterial3D_iqsei")
+mesh = SubResource("CylinderMesh_pk8ii")
+
+[node name="TopRim" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Bag" unique_id=1500423163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+material_override = SubResource("StandardMaterial3D_iqsei")
+mesh = SubResource("CylinderMesh_5mf0n")
+
+[node name="TieRing" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Bag" unique_id=743624451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+material_override = SubResource("StandardMaterial3D_4hvnv")
+mesh = SubResource("TorusMesh_bbmj2")
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Bag" unique_id=1535747970]
+transform = Transform3D(0.8593503, 0.3161744, 0.40193388, -0.19773579, 0.9302737, -0.309017, -0.47161174, 0.18607712, 0.8619499, 0.12, 0.02, 0.08)
+material_override = SubResource("StandardMaterial3D_4hvnv")
+mesh = SubResource("BoxMesh_kxw46")
+
+[node name="@MeshInstance3D@8" type="MeshInstance3D" parent="CamPivot/SpringArm3D/Camera3D/FP_ViewModel/FP_Bag" unique_id=1027108914]
+transform = Transform3D(0.7949081, 0.31287527, 0.5198368, -0.07898992, 0.90285903, -0.42261827, -0.6015662, 0.2948808, 0.74240386, 0.14, 0.01, 0.06)
+material_override = SubResource("StandardMaterial3D_4hvnv")
+mesh = SubResource("BoxMesh_kxw46")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1415262490 instance=ExtResource("8_myrg7")]
+script = ExtResource("9_kvlxm")

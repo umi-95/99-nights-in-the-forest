@@ -1,0 +1,59 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://99_nights_in_the_forest_pack_4.jpg" id="1_d4mmj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8trk5"]
+resource_name = "Material.021"
+cull_mode = 2
+albedo_texture = ExtResource("1_d4mmj")
+roughness = 0.82111454
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_sq7am"]
+_surfaces = [{
+"aabb": AABB(-1000000, -1000000, -1000000, 2000000, 2000000, 2000000),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "Material.021",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAD//wAAAAAAAAAA//8AAAAAAAAAAAAAAAD/////AAD//wAA//8AAP////8AAAAA//8AAAAAAAD///////8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_jn4gr"]
+resource_name = "Sketchfab_Scene_Cube_023_Material_021_0"
+_surfaces = [{
+"aabb": AABB(-1000000, -1000000, -1000000, 2000000, 2000000, 2000000),
+"attribute_data": PackedByteArray("/18AAP+f/z//nwAA/1//P/9f/z//n/9//5//P/9f/3//X/9//5//v/+f/3//X/+//1//v/+f////n/+//1////8f/3//X/+//1//f/8f/7//n/9//9//v//f/3//n/+/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_8trk5"),
+"name": "Material.021",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAD//wAAqioAAAAA//+qKgAAAAAAAKoqAAD/////qioAAP//////P///AAD///8/AAAAAP///z//////////P////////6oq//8AAAAAqir//wAA//+qKv////8AAKoq/////wAAAAAAAAAAAAAAAP//AAAAAAAAAAD//wAAAAAAAP//////P/////8AAP8//////////z8AAP//AAD/P///AAD//wAAAAAAAAAAAAAAAAAA//8AAP//AAAAAAAAVFWqqlRVqqpUVaqqVFWqqv9//3//f/9//3//f/9//3+qqlRVqqpUVaqqVFWqqlRV/z//v/8//7//P/+//z//v////3////9/////f////3//f/8//3//P/9//z//f/8/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_sq7am")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xtge"]
+size = Vector3(2.4, 0.6, 2.4)
+
+[node name="RockFlatLarge" type="StaticBody3D" unique_id=472078060]
+
+[node name="Visuals" type="Node3D" parent="." unique_id=1167118736]
+
+[node name="Cube_023" type="Node3D" parent="Visuals" unique_id=944437703]
+transform = Transform3D(1.2089884e-06, 0, 0, 0, -2.8820133e-07, 4.707975e-13, 0, -1.12229745e-13, -1.2089885e-06, 0.0004720688, 0.2930473, 0.004545677)
+
+[node name="Cube_023_Material_021_0" type="MeshInstance3D" parent="Visuals/Cube_023" unique_id=1146783730]
+mesh = SubResource("ArrayMesh_jn4gr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=41044801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_0xtge")
